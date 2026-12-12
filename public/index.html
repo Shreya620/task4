@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Expense Tracker</h1>
+      <p class="total">Total: <strong id="total">₹0.00</strong></p>
+    </header>
+
+    <section class="panel">
+      <h2 id="formTitle">Add an expense</h2>
+      <form id="expenseForm" novalidate>
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="80" placeholder="e.g. Notebook and pens">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0.01" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Study</option>
+              <option>Bills</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="spent_on">Date</label>
+            <input id="spent_on" name="spent_on" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">Note (optional)</label>
+          <input id="note" name="note" maxlength="200">
+        </div>
+        <ul id="errors" class="errors" role="alert"></ul>
+        <div class="actions">
+          <button type="submit" id="saveBtn" class="btn">Add expense</button>
+          <button type="button" id="cancelBtn" class="btn ghost" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Your expenses</h2>
+      <p id="empty" class="muted" hidden>No expenses yet. Add your first one above.</p>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

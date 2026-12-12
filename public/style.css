@@ -1,0 +1,46 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1c2230;
+  --muted: #667085;
+  --brand: #3b4cca;
+  --danger: #c0392b;
+  --line: #e3e7ef;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.15rem; margin-bottom: 14px; }
+.total strong { font-size: 1.3rem; color: var(--brand); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; flex: 1; min-width: 140px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+label { font-size: 0.85rem; font-weight: 600; }
+input, select {
+  padding: 10px 12px; font: inherit; border: 1.5px solid #c9d0de; border-radius: 8px; background: #fff; color: inherit; width: 100%;
+}
+input:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { padding: 10px 18px; font: inherit; font-weight: 600; border: 2px solid var(--brand); background: var(--brand); color: #fff; border-radius: 8px; cursor: pointer; }
+.btn:hover { opacity: 0.9; }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn.small { padding: 5px 12px; font-size: 0.85rem; }
+.btn.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.errors { list-style: none; color: var(--danger); font-size: 0.9rem; margin-bottom: 10px; }
+.errors:empty { display: none; }
+.muted { color: var(--muted); }
+.list { list-style: none; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.item:first-child { border-top: 0; }
+.item-main { min-width: 0; flex: 1 1 200px; }
+.item-title { font-weight: 600; overflow-wrap: anywhere; }
+.item-meta { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.item-amount { font-weight: 700; white-space: nowrap; }
+.item-actions { display: flex; gap: 8px; }
